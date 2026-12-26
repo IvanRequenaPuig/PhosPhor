@@ -1,0 +1,327 @@
+/* ============================================================
+   Phosphor Loader — Estilos
+   Autor: Ivan Requena Puig
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #030506;
+  --ink: #e8fff5;
+  --dim: rgba(232, 255, 245, 0.66);
+  --line: rgba(232, 255, 245, 0.15);
+  --ph: #8fffd0;
+  --mono: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --gut: clamp(20px, 4vw, 60px);
+  --edge: max(var(--gut), calc((100vw - 1480px) / 2 + var(--gut)));
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  overflow: hidden !important;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+
+p {
+  margin: 0;
+}
+
+em {
+  font-style: normal;
+  color: var(--ph);
+  text-shadow: 0 0 26px rgba(143, 255, 208, 0.55);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+#site {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none !important;
+  border: 0;
+  display: block;
+}
+
+/* ---------- Loader ---------- */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: var(--bg);
+  overflow: hidden;
+  transition: opacity 1.2s var(--ease), visibility 0s 1.2s;
+}
+
+.loader.done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader picture,
+.loader .poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.loader .poster {
+  object-fit: cover;
+  object-position: 60% 50%;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 0.45s var(--ease), transform 7s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+
+.loader.lit .poster {
+  opacity: 1;
+  transform: none;
+}
+
+.loader::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(3, 5, 6, 0.78) 0, rgba(3, 5, 6, 0.52) 22%, rgba(3, 5, 6, 0) 44%),
+    linear-gradient(0deg, rgba(3, 5, 6, 0.72) 0, rgba(3, 5, 6, 0.25) 14%, rgba(3, 5, 6, 0) 30%),
+    radial-gradient(130% 110% at 62% 46%, rgba(3, 5, 6, 0) 55%, rgba(3, 5, 6, 0.55) 100%);
+}
+
+/* ---------- Contenido del loader ---------- */
+.lc {
+  position: absolute;
+  z-index: 2;
+  left: var(--edge);
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  justify-items: start;
+}
+
+.lc svg {
+  width: clamp(34px, min(4.1vw, 6vh), 66px);
+  height: auto;
+  overflow: visible;
+  margin-bottom: clamp(18px, 3.8vh, 34px);
+  filter: drop-shadow(0 0 16px rgba(143, 255, 208, 0.9));
+}
+
+.lc circle,
+.lc path {
+  fill: none;
+  stroke: var(--ph);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 150;
+  stroke-dashoffset: 150;
+  animation: draw 1.5s var(--ease) forwards;
+}
+
+.lc path {
+  animation-delay: 0.45s;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.lname {
+  font: 500 clamp(28px, min(4.25vw, 6.2vh), 72px) / 1 var(--mono);
+  letter-spacing: 0.28em;
+  margin-right: -0.28em;
+  text-shadow: 0 0 34px rgba(143, 255, 208, 0.4);
+}
+
+.lline {
+  font-family: var(--mono);
+  font-stretch: 75%;
+  font-weight: 200;
+  text-transform: uppercase;
+  font-size: clamp(24px, min(3.1vw, 4.55vh), 54px);
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+  margin-top: clamp(16px, 3.3vh, 30px);
+}
+
+.ldate {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.3vh, 12px);
+  font: 400 clamp(10px, min(0.94vw, 1.38vh), 15px) / 1 var(--mono);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(232, 255, 245, 0.7);
+  margin-top: clamp(18px, 3.5vh, 32px);
+}
+
+.ldate b {
+  font-weight: 500;
+  color: var(--ph);
+}
+
+.lwait {
+  margin-top: clamp(22px, 4.4vh, 40px);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 400 10px / 1 var(--mono);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.lwait i {
+  position: relative;
+  width: 64px;
+  height: 1px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.lwait i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ph);
+  transform-origin: left;
+  animation: wait 1.8s var(--ease) infinite;
+}
+
+@keyframes wait {
+  0% {
+    transform: scaleX(0);
+  }
+  60% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+.lworks {
+  position: absolute;
+  z-index: 2;
+  left: var(--edge);
+  bottom: clamp(24px, 7vh, 84px);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 400 clamp(10px, min(0.81vw, 1.2vh), 13px) / 1 var(--mono);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(232, 255, 245, 0.55);
+  white-space: nowrap;
+}
+
+.lworks i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ph);
+  box-shadow: 0 0 8px var(--ph);
+}
+
+/* ---------- Botón de entrada ---------- */
+.lgo {
+  margin-top: clamp(18px, 3vh, 28px);
+  font: 500 12px / 1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #03110b;
+  background: var(--ph);
+  border-radius: 99px;
+  padding: 14px 22px;
+  box-shadow: 0 0 28px rgba(143, 255, 208, 0.45);
+}
+
+.lgo[hidden] {
+  display: none;
+}
+
+.lmsg {
+  margin-top: 16px;
+  max-width: 34em;
+  font: 400 11px / 1.6 var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--dim);
+}
+
+.lmsg:empty {
+  display: none;
+}
+
+/* ---------- Media queries ---------- */
+@media (max-width: 480px) {
+  .lworks {
+    gap: 10px;
+    letter-spacing: 0.18em;
+  }
+}
+
+@media (max-aspect-ratio: 9/10) {
+  .loader .poster {
+    object-position: 50% 50%;
+  }
+
+  .loader::after {
+    background:
+      linear-gradient(180deg, rgba(3, 5, 6, 0.72) 0, rgba(3, 5, 6, 0.3) 30%, rgba(3, 5, 6, 0) 46%),
+      linear-gradient(0deg, rgba(3, 5, 6, 0.6) 0, rgba(3, 5, 6, 0) 22%);
+  }
+
+  .lc {
+    top: max(7vh, 52px);
+    transform: none;
+  }
+}
+
+@media (max-aspect-ratio: 31/50) {
+  .loader .poster {
+    object-position: 50% 40%;
+  }
+}
+
+@media (max-width: 900px) {
+  html.framed .lworks {
+    bottom: 78px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lwait i::after {
+    animation: none;
+  }
+
+  .loader .poster {
+    transition: opacity 0.45s;
+  }
+}

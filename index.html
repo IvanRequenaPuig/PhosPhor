@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Phosphor · Un festival celebrado en la oscuridad</title>
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Pantalla de carga -->
+  <div class="loader" id="loader">
+
+    <!-- Póster adaptativo según relación de aspecto -->
+    <picture>
+      <source
+        media="(min-aspect-ratio: 3/2)"
+        srcset="https://d2ol7oe51mr4n9.cloudfront.net/user_3J67H3vgQ355aUFRZ9ODVdI77wt/9ef4643d-1038-4aa9-8d5b-dc54eae2799f.webp">
+      <source
+        media="(max-aspect-ratio: 31/50)"
+        srcset="https://d2ol7oe51mr4n9.cloudfront.net/user_3J67H3vgQ355aUFRZ9ODVdI77wt/8134fb55-29a0-42e8-b92d-e18ebc390393.webp">
+      <source
+        media="(max-aspect-ratio: 9/10)"
+        srcset="https://d2ol7oe51mr4n9.cloudfront.net/user_3J67H3vgQ355aUFRZ9ODVdI77wt/ec612732-00eb-4160-a98b-49f2c4db501c.webp">
+      <img
+        class="poster"
+        id="poster"
+        src="https://d2ol7oe51mr4n9.cloudfront.net/user_3J67H3vgQ355aUFRZ9ODVdI77wt/b90a37cf-9971-48e4-a64c-bdc65ca765bf.webp"
+        alt="Phosphor — póster del festival"
+        fetchpriority="high">
+    </picture>
+
+    <!-- Contenido principal del loader -->
+    <div class="lc">
+      <!-- Icono animado (círculo + línea vertical) -->
+      <svg viewBox="0 0 54 66" aria-hidden="true">
+        <circle cx="27" cy="33" r="17" transform="rotate(-90 27 33)"></circle>
+        <path d="M27 3v60"></path>
+      </svg>
+
+      <p class="lname">PHOSPHOR</p>
+
+      <p class="lline">
+        Un festival celebrado<br>
+        en la <em>oscuridad</em>
+      </p>
+
+      <p class="ldate">
+        <b>12–14 de marzo de 2027</b>
+        <span>Tres noches en un lago seco</span>
+      </p>
+
+      <p class="lwait">
+        <i></i>
+        <span>Esperando la oscuridad</span>
+      </p>
+
+      <!-- Botón de entrada (visible solo en renderizadores por software) -->
+      <button class="lgo" type="button" hidden>Entrar a Phosphor</button>
+
+      <!-- Mensajes de estado / error -->
+      <p class="lmsg" role="status"></p>
+    </div>
+
+    <!-- Pie de página del loader -->
+    <p class="lworks">
+      <span>Cinco obras</span>
+      <i></i>
+      <span>Una luz</span>
+      <i></i>
+      <span>1.200 personas</span>
+    </p>
+  </div>
+
+  <!-- Script del loader -->
+  <script src="js/loader.js"></script>
+
+</body>
+</html>
