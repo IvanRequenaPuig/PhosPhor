@@ -44,6 +44,38 @@ No se utilizan frameworks ni librerías externas. Todo el código es vanilla y o
 
 ---
 
+## Capturas de pantalla
+
+### Hero / Portada
+
+![Hero de Phosphor](./assets/ImagenHero.png)
+
+### Menú de navegación
+
+![Menú](./assets/imagenMenu.png)
+
+### Passage
+
+![Passage](./assets/Passage.png)
+
+### Programme
+
+![Programme](./assets/programme.png)
+
+### Passes
+
+![Passes](./assets/Passes.png)
+
+### Grounds
+
+![Grounds](./assets/grounds.png)
+
+### Vista móvil
+
+![Vista móvil](./assets/imagenVistaMovil.png)
+
+---
+
 ## Funcionalidades
 
 ### 1. Pantalla de carga cinematográfica
@@ -87,14 +119,20 @@ Media queries para móviles, tablets y monitores ultrawide. El layout se reacomo
 ## Estructura del proyecto
 
 ```
-phosphor-loader/
-├── index.html          # Página principal (textos en español)
+├── index.html
+├── README.md
 ├── css/
-│   └── styles.css      # Todos los estilos y animaciones
+│   └── styles.css
 ├── js/
-│   └── loader.js       # Lógica del loader
-├── assets/             # (reservado para capturas / assets locales)
-└── README.md           # Este archivo
+│   └── loader.js
+└── assets/
+    ├── ImagenHero.png
+    ├── imagenMenu.png
+    ├── Passage.png
+    ├── programme.png
+    ├── Passes.png
+    ├── grounds.png
+    └── imagenVistaMovil.png
 ```
 
 ---
@@ -112,31 +150,16 @@ phosphor-loader/
 
 ## Textos traducidos
 
-| Original (EN)                  | Español                              |
-|--------------------------------|--------------------------------------|
-| A festival held in the dark    | Un festival celebrado en la oscuridad|
-| 12–14 March 2027               | 12–14 de marzo de 2027               |
-| Three nights on a dry lake     | Tres noches en un lago seco          |
-| Waiting for dark               | Esperando la oscuridad               |
-| Enter Phosphor                 | Entrar a Phosphor                    |
-| Five works · One light · 1,200 people | Cinco obras · Una luz · 1.200 personas |
-| Still on its way…              | Todavía está en camino…              |
-| Phosphor could not load…       | Phosphor no pudo cargarse…           |
-
----
-
-## Capturas de pantalla
-
-> Las siguientes capturas ilustran los estados principales del loader.  
-> (Puedes añadir tus propias capturas en la carpeta `assets/`.)
-
-| Estado                        | Descripción                                      |
-|-------------------------------|--------------------------------------------------|
-| **Arranque**                  | Fondo negro, icono SVG animándose, tipografía    |
-| **Póster iluminado**          | Transición suave del póster + glow fosforescente |
-| **Esperando**                 | Barra de progreso animada + mensaje de espera    |
-| **Botón manual**              | Visible solo en renderizadores soft              |
-| **Transición de salida**      | Fade-out del loader → entrada del sitio principal|
+| Original (EN)                         | Español                                      |
+|---------------------------------------|----------------------------------------------|
+| A festival held in the dark           | Un festival celebrado en la oscuridad        |
+| 12–14 March 2027                      | 12–14 de marzo de 2027                       |
+| Three nights on a dry lake            | Tres noches en un lago seco                  |
+| Waiting for dark                      | Esperando la oscuridad                       |
+| Enter Phosphor                        | Entrar a Phosphor                            |
+| Five works · One light · 1,200 people | Cinco obras · Una luz · 1.200 personas       |
+| Still on its way…                     | Todavía está en camino…                      |
+| Phosphor could not load…              | Phosphor no pudo cargarse…                   |
 
 ---
 
@@ -159,9 +182,6 @@ En `css/styles.css` (variables CSS):
   --ph: #8fffd0;   /* acento fosforescente */
 }
 ```
-
-### Añadir más idiomas
-Los textos están centralizados en `index.html` y en los mensajes de `js/loader.js`. Puedes internacionalizar fácilmente.
 
 ---
 
